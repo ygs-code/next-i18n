@@ -1,0 +1,40 @@
+.ant-menu-horizontal {
+  border-bottom: none !important;
+}
+
+.ant-menu-light.ant-menu-root.ant-menu-inline,
+.ant-menu-light>.ant-menu.ant-menu-root.ant-menu-inline,
+.ant-menu-light.ant-menu-root.ant-menu-vertical,
+.ant-menu-light>.ant-menu.ant-menu-root.ant-menu-vertical {
+  border-inline-end: none !important;
+}
+
+
+
+.ant-menu-light.ant-menu-horizontal>.ant-menu-item-selected::after,
+.ant-menu-light>.ant-menu.ant-menu-horizontal>.ant-menu-item-selected::after,
+.ant-menu-light.ant-menu-horizontal>.ant-menu-submenu-selected::after,
+.ant-menu-light>.ant-menu.ant-menu-horizontal>.ant-menu-submenu-selected::after {
+  border-bottom-width: 0px !important;
+  border-bottom-color: white !important;
+}
+
+
+
+
+.hover-pause:hover {
+  .animate-marquee-scroll {
+    animation-play-state: paused;
+
+  }
+}
+
+
+.material-button {
+  text-transform: none !important;
+  /* 取消大写转换 */
+}
+
+body{
+  background: white !important;
+}

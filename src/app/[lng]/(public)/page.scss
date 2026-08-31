@@ -1,0 +1,28 @@
+.home-page {
+
+  path.MouseScroll--chevron {
+    animation: ChevronAnimation 3s ease infinite;
+    transform: translateY(3px)
+  }
+
+  @keyframes ChevronAnimation {
+    0% {
+      transform: translateY(3px);
+      opacity: 1
+    }
+
+    50% {
+      transform: translateY(8px);
+      opacity: 0
+    }
+
+    60% {
+      transform: translateY(3px);
+      opacity: 0
+    }
+  }
+
+
+
+
+}
