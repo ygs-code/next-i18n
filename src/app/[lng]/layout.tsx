@@ -14,6 +14,7 @@ import ReduxScript from '@/components/ReduxScript'
 import ReduxProvider, { ReduxInitialStates } from '@/components/ReduxProvider'
 import SetWinWH from '@/components/SetWinWH'
 import ReportWebVitals from '@/components/ReportWebVitals'
+import WindowErrorListener from '@/components/WindowErrorListener'
 
 export async function generateStaticParams() {
     return languages.map((lng) => ({ lng }))
@@ -173,6 +174,7 @@ export default async function RootLayout({ children, params }: RootLayoutProps) 
                 <ReduxProvider>
                     <ReduxInitialStates />
                     <ReportWebVitals />
+                    <WindowErrorListener />
                     <SetWinWH />
                     {/* <ThemeProvider>
                         <InitTheme />

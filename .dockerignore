@@ -1,4 +1,5 @@
 node_modules
+.next
 npm-debug.log
 Dockerfile
 .dockerignore
@@ -9,6 +10,5 @@ Dockerfile
 README.md
 .gitignore
 package-lock.json
-yarn.lock
 yarn-error.log
 logs

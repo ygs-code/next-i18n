@@ -1,0 +1,7 @@
+{
+    "code": "500",
+    "title": "Server error",
+    "description": "Something went wrong on our end. Please try again later.",
+    "retry": "Try again",
+    "backHome": "Back to home"
+}

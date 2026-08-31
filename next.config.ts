@@ -4,6 +4,7 @@ import ESLintPlugin from 'eslint-webpack-plugin'
 import path from 'path'
 import WebpackBar from 'webpackbar'
 import { config } from 'process'
+import { AfterCompilePlugin } from './scripts/webpack/AfterCompilePlugin'
 
 const { NODE_ENV, NEXT_PUBLIC_STATIC_URL, NEXT_PUBLIC_API_URL, NEXT_PUBLIC_API_DOMAIN_NAME, NEXT_PUBLIC_STATIC_DATA_URL } = process.env
 
@@ -34,6 +35,8 @@ const nextConfig: NextConfig = {
         NEXT_PUBLIC_USER_CENTER_NAME: process.env.NEXT_PUBLIC_USER_CENTER_NAME,
     },
     compress: true, // 启用 gzip 压缩
+    // Next 16 默认 Turbopack；保留 webpack 插件时需显式 --webpack，并声明空 turbopack 以免冲突报错
+    turbopack: {},
     webpack: (config, { buildId, dev, isServer, defaultLoaders, nextRuntime, webpack }) => {
         // config.module.rules.push
         // config.plugins.push(new MyCustomPlugin());
@@ -65,6 +68,15 @@ const nextConfig: NextConfig = {
             // 编译进度条
             new WebpackBar(),
         )
+
+        // config.plugins.push(
+        //     new AfterCompilePlugin(dev, {
+        //         onDone: () => {
+        //             // 异步/耗时逻辑请写在 bin/after-build.js
+        //             // 这里处在 Next process.exit 阶段，异步任务可能跑不完
+        //         },
+        //     }),
+        // )
 
         // config.externals = {
         //  // 其他配置...
@@ -126,25 +138,34 @@ const nextConfig: NextConfig = {
     reactStrictMode: false,
     // https://nextjs.org/docs/api-reference/next.config.js/react-strict-mode
     output: 'standalone',
+    // Next 16 在部分磁盘上 rmdir .next 会报 ENOTEMPTY，改由 bin/clean-next-dist.js 预清理
+    cleanDistDir: false,
     // output: 'export',
     typescript: {
         ignoreBuildErrors: process.env.NODE_ENV == 'production',
     },
-    eslint: {
-        ignoreDuringBuilds: process.env.NODE_ENV == 'production',
-    },
+    // eslint: {
+    //     ignoreDuringBuilds: process.env.NODE_ENV == 'production',
+    // },
 
     // 可用于在生产构建期间启用浏览器源映射生成：
-    // productionBrowserSourceMaps: true,
-    // enablePrerenderSourceMaps: true,
+    productionBrowserSourceMaps: true,
+    // 预渲染相关
+    enablePrerenderSourceMaps: true,
+    // serverCompile: true,
     experimental: {
         useCache: true,
         serverActions: {
             bodySizeLimit: '5mb',
         },
-        // serverSourceMaps: true,
+        // 服务端 .js.map
+        serverSourceMaps: true,
+        // 客户端 .js.map
         // enablePrerenderSourceMaps: true,
     },
+
+    
+
     // bundlePagesRouterDependencies: true,
     images: {
         remotePatterns: [
